@@ -1,0 +1,1 @@
+"""VibeVoice ASR client application."""

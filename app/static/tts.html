@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VibeVoice 语音合成</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="topbar">
+        <a class="brand" href="/">VibeVoice ASR/TTS</a>
+        <div class="navlinks">
+          <a href="/">离线转写</a>
+          <a href="/realtime">实时转写</a>
+          <a aria-current="page" href="/tts">语音合成</a>
+        </div>
+      </nav>
+
+      <section class="tts-layout">
+        <div class="panel tts-panel">
+          <div class="panel-head">
+            <h1>多说话人语音合成</h1>
+            <p>输入多行对话，合成为一个音频文件。VibeVoice 建议最多使用 4 个说话人。</p>
+          </div>
+
+          <div class="tts-options">
+            <label class="field">
+              <span>全局音色</span>
+              <input id="voice" value="default" />
+            </label>
+            <label class="field">
+              <span>音调</span>
+              <select id="pitch">
+                <option value="normal">正常</option>
+                <option value="low">低沉</option>
+                <option value="high">偏高</option>
+                <option value="warm">温暖</option>
+                <option value="bright">明亮</option>
+                <option value="serious">严肃</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>格式</span>
+              <select id="format">
+                <option value="wav">WAV</option>
+                <option value="mp3">MP3</option>
+                <option value="flac">FLAC</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="lines" class="dialogue-list"></div>
+          <div class="button-row">
+            <button id="add-line" class="secondary" type="button">添加一句</button>
+            <button id="synthesize" type="button">生成语音</button>
+          </div>
+          <div id="status" class="status live">等待文本</div>
+        </div>
+
+        <div class="panel result-panel">
+          <div class="panel-head compact">
+            <h2>合成结果</h2>
+            <button id="download" class="ghost" type="button" disabled>下载</button>
+          </div>
+          <audio id="player" class="audio-player" controls></audio>
+          <pre id="payload-preview" class="transcript tts-preview"></pre>
+        </div>
+      </section>
+    </main>
+
+    <template id="line-template">
+      <div class="dialogue-row">
+        <select class="speaker">
+          <option value="Speaker0">Speaker0</option>
+          <option value="Speaker1">Speaker1</option>
+          <option value="Speaker2">Speaker2</option>
+          <option value="Speaker3">Speaker3</option>
+        </select>
+        <textarea class="line-text" rows="2" placeholder="输入这位说话人的内容"></textarea>
+        <button class="ghost remove-line" type="button">删除</button>
+      </div>
+    </template>
+
+    <script src="/static/tts.js"></script>
+  </body>
+</html>

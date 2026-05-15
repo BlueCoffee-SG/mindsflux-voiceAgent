@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VibeVoice 实时转写</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="topbar">
+        <a class="brand" href="/">VibeVoice ASR</a>
+        <div class="navlinks">
+          <a href="/">离线转写</a>
+          <a aria-current="page" href="/realtime">实时转写</a>
+          <a href="/tts">语音合成</a>
+        </div>
+      </nav>
+
+      <section class="realtime-layout">
+        <div class="panel controls-panel">
+          <div class="panel-head">
+            <h1>实时麦克风转写</h1>
+            <p>使用电脑麦克风录音，服务端通过 WebSocket 把转写片段推回页面。</p>
+          </div>
+
+          <label class="field">
+            <span>提示词</span>
+            <textarea id="prompt" rows="3">请转写这段实时语音。</textarea>
+          </label>
+
+          <div class="button-row">
+            <button id="start" type="button">开始</button>
+            <button id="stop" class="secondary" type="button" disabled>停止</button>
+          </div>
+          <div id="status" class="status live">未连接</div>
+        </div>
+
+        <div class="panel result-panel realtime-result">
+          <div class="panel-head compact">
+            <h2>实时文本</h2>
+            <button id="clear" class="ghost" type="button">清空</button>
+          </div>
+          <div id="transcript" class="transcript live-output"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/realtime.js"></script>
+  </body>
+</html>

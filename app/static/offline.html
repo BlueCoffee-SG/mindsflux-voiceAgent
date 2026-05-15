@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VibeVoice 离线转写</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="topbar">
+        <a class="brand" href="/">VibeVoice ASR</a>
+        <div class="navlinks">
+          <a aria-current="page" href="/">离线转写</a>
+          <a href="/realtime">实时转写</a>
+          <a href="/tts">语音合成</a>
+        </div>
+      </nav>
+
+      <section class="workspace">
+        <div class="panel upload-panel">
+          <div class="panel-head">
+            <h1>离线音频转写</h1>
+            <p>上传音频文件后调用 VibeVoice ASR，结果会在右侧展示。</p>
+          </div>
+
+          <form id="offline-form" class="form">
+            <label class="dropzone" for="file">
+              <input id="file" name="file" type="file" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg,.webm" required />
+              <span id="file-label">选择或拖入音频文件</span>
+            </label>
+
+            <label class="field">
+              <span>提示词</span>
+              <textarea id="prompt" name="prompt" rows="4" placeholder="请转写这段音频"></textarea>
+            </label>
+
+            <button id="submit" type="submit">开始转写</button>
+          </form>
+        </div>
+
+        <div class="panel result-panel">
+          <div class="panel-head compact">
+            <h2>转写结果</h2>
+            <span id="status" class="status">等待音频</span>
+          </div>
+          <pre id="result" class="transcript"></pre>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/offline.js"></script>
+  </body>
+</html>
